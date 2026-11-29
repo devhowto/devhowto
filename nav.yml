@@ -89,6 +89,7 @@ Miscellaneous:
   - misc/archlinux.adoc
   - misc/archlinux-pacman.adoc
   - misc/archlinux-boot.adoc
+  - misc/archlinux-suspend-hibernate-black-screen.adoc
   - misc/keyboard.adoc
   - misc/asciidoc-and-asciidoctor.adoc
   - misc/asciidoc-syntax.adoc
