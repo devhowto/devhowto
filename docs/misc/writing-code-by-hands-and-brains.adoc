@@ -19,3 +19,7 @@ http://www.call-with-current-continuation.org/articles/open-source-and-llm-contr
 == Unlock your full potential with premium
 
 image::../__assets/software-gen-ai-unlock-full-potential-with-premium.png[Software: unlock your full potential with our GenAI premium]
+
+== Human cleans so robot can make art
+
+image::../__assets/2026-12-03-human-cleaner-robot-artist.png[Human cleans so robot can make art]
