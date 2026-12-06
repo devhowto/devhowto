@@ -11,9 +11,9 @@ Following are somethings worth trying.
 
 == xfwm4 blank_mode
 
-Sometimes Xfce's window manager may fail to redraw the desktop after resume
+Sometimes Xfce's window manager may fail to redraw the desktop after resume.
 
-Check if xfwm4 `blank_mode` is set, and if not set it to xpresent:
+Check if xfwm4 `vblank_mode` is set, and if not set it to xpresent:
 
 [source,shell-session]
 ----
@@ -45,3 +45,5 @@ Y
 * https://wiki.archlinux.org/title/Kernel_mode_setting
 * https://support.exxactcorp.com/hc/en-us/articles/32048852204951-Understanding-nomodeset-vs-nvidia-drm-modeset-1-on-Linux-Systems-with-NVIDIA-GPUs
 * https://forums.developer.nvidia.com/t/understanding-nvidia-drm-modeset-1-nvidia-linux-driver-modesetting/204068/4
+* https://en.wikipedia.org/wiki/Vertical_blanking_interval
+* https://linuxreviews.org/Xfwm4
