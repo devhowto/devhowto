@@ -49,3 +49,7 @@ image::../__assets/2026-11-27-journalctl-caret-notation-for-ctrl.png[journalctl 
 It is also how `nano`'s (editor) shows its help section for shortcuts:
 
 image::../__assets/2026-11-27-nano-caret-notation-for-ctrl.png[nano editor caret notation for the Ctrl key]
+
+== Resources
+
+* https://lars.ingebrigtsen.no/2024/04/28/the-simplest-thing-in-the-world-modifing-keymaps-in-wayland/
