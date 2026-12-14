@@ -22,7 +22,7 @@ ____
 By default, kbd:[C-x C-f <file> RET] (`find-file`) creates a buffer named `<file>` which can then be written to disk with kbd:[C-x C-s] (`save-buffer`).
 However, depending on configs or packages installed, like vertico, ido, ivy, etc., pressing kbd:[RET] may just select an existing file that partially matches the name and you find yourself in a situation that does not let you create new files using `find-file`.
 
-In such case, instead of simply typing `RET`, try kbd:[M-RET] (works with vertico with my setup), or some other similar like kbd:[S-RET], kbd:[C-RET], kbd:[C-j], kbd:[M-j] or kbd:[C-M-j].
+In such case, instead of simply typing `RET`, try kbd:[M-RET] (works with vertico on my setup), or some other similar like kbd:[S-RET], kbd:[C-RET], kbd:[C-j], kbd:[M-j] or kbd:[C-M-j].
 
 One of those should allow the creation of a new buffer/file instead of opening an existing one.
 
