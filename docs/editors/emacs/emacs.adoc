@@ -16,6 +16,16 @@ ____
 And by opening their editor's config file, the programmer is indicating no intent of doing any productive work for the rest of the day.
 ____
 
+
+== C-x C-f problem to create new file
+
+By default, kbd:[C-x C-f <file> RET] (`find-file`) creates a buffer named `<file>` which can then be written to disk with kbd:[C-x C-s] (`save-buffer`).
+However, depending on configs or packages installed, like vertico, ido, ivy, etc., pressing kbd:[RET] may just select an existing file that partially matches the name and you find yourself in a situation that does not let you create new files using `find-file`.
+
+In such case, instead of simply typing `RET`, try kbd:[M-RET] (works with vertico with my setup), or some other similar like kbd:[S-RET], kbd:[C-RET], kbd:[C-j], kbd:[M-j] or kbd:[C-M-j].
+
+One of those should allow the creation of a new buffer/file instead of opening an existing one.
+
 == Packages & extensions
 
 On #emacs IRC channel, type “,plugin”, and you get this explanation:
@@ -66,19 +76,6 @@ twb user says:
 
 > I was doing it once for the purposes of making alias ed="emacs -batch -f ed-mode"
 
-== Line wrapping
-
-In some modes, we don't want to hard-wrap lines at a certain length, but instead let the lines run as long the person writing the code wants them to be.
-One such case is for https://asciidoctor.org/docs/asciidoc-recommended-practices/#one-sentence-per-line[AsciiDoc “ventilated prose” or “one sentence per line”] style.
-
-For those cases, kbd:[M+x] kbd:[auto-fill-mode] kbd:[RET].
-
-Also try enabling and disabling `visual-line-mode`, which changes the way lines are displayed.
-When enabled, my experience has been that it makes lines with links/URLs format less pleasant and readable, so I mostly keep `visual-line-mode` disabled.
-
-Also see:
-
-* https://superuser.com/questions/592154/how-can-i-turn-off-emacss-auto-line-wrapping-for-the-current-session
 
 == Canvas
 

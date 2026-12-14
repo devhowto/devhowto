@@ -70,6 +70,7 @@ Editors:
     - editors/nvim/lua-intro.adoc
   Emacs:
     - editors/emacs/emacs.adoc
+    - editors/emacs/lines.adoc
     - editors/emacs/my-workflow.adoc
     - editors/emacs/fonts-and-colors.adoc
     - editors/emacs/manual-and-info-pages.adoc

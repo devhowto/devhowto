@@ -10,6 +10,4 @@ Alternatively, open the Emacs manual directly with kbd:[C-h r].
 
 Type kbd:[C-h r] or kbd:[C-h R] go directly to the Emacs info pages.
 
-
-
 Can switch info pages and go back to the last position you were readign with l.
