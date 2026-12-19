@@ -34,7 +34,7 @@ Looks like the vim mode has kbd:[[-c] and kbd:[\]-c] for next and previous git c
 
 === Diff current change under cursor (hunk)
 
-kbd:[C-'] diffs the current hunk.
+kbd:[C-'] diffs the current hunk!.
 On my br-abnt2 keyboard, kbd:[C-S-~] does the same.
 
 === Open changed (modified) files.

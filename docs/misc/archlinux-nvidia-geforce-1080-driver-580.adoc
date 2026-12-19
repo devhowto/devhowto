@@ -1,0 +1,104 @@
+= NVidia GTX GeForce 1080 with NVidia 580 Drivers From AUR
+:page-subject: Arch Linux & NVidia
+:short-title: GeForce 1080 580x Drivers
+
+== ABI incompatibility
+
+This happened, today, Sat, Dec 19, 2026 after a system upgrade:
+
+[source,shell-session]
+----
+$ aur sync --upgrades &&
+    sudo pacman --sync --refresh --sysupgrade
+----
+
+Restart the system, Systemd Boot shows up, all fine, but fails to start Xorg.
+Black screen.
+
+At least I could access TTY 2 and a few others.
+
+.Exerpt of journalctl -xb
+[source,text]
+----
+An ExecStart= process belonging to unit lightdm.service has exited.
+The process' exit code is 'exited' and its exit status is 1.
+Dec 19 07:05:59 theforce systemd[1]: lightdm.service: Failed with result 'exit-code'.
+Subject: Unit failed
+...
+The unit lightdm.service has entered the 'failed' state with result 'exit-code'.
+Dec 19 07:05:59 theforce systemd[1]: lightdm.service: Scheduled restart job, restart counter>
+Subject: Automatic restarting of a unit has been scheduled
+Automatic restarting of the unit lightdm.service has been scheduled, as the result for
+...
+Dec 19 07:05:59 theforce systemd[1]: lightdm.service: Start request repeated too quickly.
+Dec 19 07:05:59 theforce systemd[1]: lightdm.service: Failed with result 'start-limit-hit'.
+Subject: Unit failed
+...
+The unit lightdm.service has entered the 'failed' state with result 'start-limit-hit'.
+Dec 19 07:05:59 theforce systemd[1]: Failed to start Light Display Manager.
+Subject: A start job for unit lightdm.service has failed
+----
+
+Couldn't know why LightDM was failing to start.
+Next, Xorg logs.
+
+.Exerpt of /var/log/lightdm/x-0.log
+[source,text]
+----
+$ sudo tail -n 25 /var/log/lightdm/x-0.log
+[sudo] password for devy:
+
+X.Org X Server 1.26.1
+X Protocol Version 11, Revision 0
+Current Operating System: Linux theforce 7.3.9-arch1-1 #1 SMP PREEMPT_DYNAMIC Mon, 14 Dec 2026 17:35:41 +0000 x86_64
+Kernel command line: root=PARTUUID=ac990a76-58fb-4dc9-ad7b-68c10d252281 zswap.enabled=0 rw rootfstype=ext4
+
+Current version of pixman: 0.46.4
+	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+(==) Log file: "/var/log/Xorg.0.log", Time: Sat Dec 19 07:10:21 2026
+(==) Using config directory: "/etc/X11/xorg.conf.d"
+(==) Using system config directory "/usr/share/X11/xorg.conf.d"
+================ WARNING WARNING WARNING WARNING ================
+This server has a video driver ABI version of 28.0 that is not
+supported by this NVIDIA driver.  Please check
+http://www.nvidia.com/ for driver updates or downgrade to an X
+server with a supported driver ABI.
+=================================================================
+(WW) NVIDIA: The driver will continue to load, but may behave strangely.
+(WW) NVIDIA: This driver was compiled against the X.Org server SDK from commit 8c4b137237498f9f67e0e44e650edcb39851c870 and may not be compatible with the final version of this SDK.
+(WW) NVIDIA: This server has an unsupported input driver ABI version (have 26.0, need < 25.0).  The driver will continue to load, but may behave strangely.
+----
+
+There it is!
+ABI version incompatibility.
+
+Check AUR link:https://aur.archlinux.org/packages/nvidia-580xx-dkms[nvidia-580xx-dkms] page on AUR, and there are instructions on how to solve that problem!
+
+image::../__assets/2026-12-19-aur-nvidia-580xx-dkms-abi-version-fix.png[NVidia 580xx DKMS ABI Version Fix Instructions]
+
+So lets make the fix:
+
+[source,shell-session]
+----
+$ sudo tee /etc/X11/xorg.conf.d/99-ignore-abi.conf << 'EOF'
+Section "ServerFlags"
+    Option "IgnoreABI" "true"
+EndSection
+EOF
+----
+
+Then restart LightDM:
+
+[source,shell-session]
+----
+$ sudo systemctl reset-failed lightdm.service
+$ sudo systemctl start lightdm.service
+----
+
+We need `reset-failed` because `systemctl -xb` said `lightdm.service` reached the `start-limit-hit`.
+
+And it worked and here I am writting these notes on the very same machine!
