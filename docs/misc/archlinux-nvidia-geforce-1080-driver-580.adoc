@@ -4,6 +4,8 @@
 
 == ABI incompatibility
 
+=== Debugging the problem
+
 This happened, today, Sat, Dec 19, 2026 after a system upgrade:
 
 [source,shell-session]
@@ -76,6 +78,8 @@ server with a supported driver ABI.
 There it is!
 ABI version incompatibility.
 
+=== Xorg config file IgnoreABI solution
+
 Check AUR link:https://aur.archlinux.org/packages/nvidia-580xx-dkms[nvidia-580xx-dkms] page on AUR, and there are instructions on how to solve that problem!
 
 image::../__assets/2026-12-19-aur-nvidia-580xx-dkms-abi-version-fix.png[NVidia 580xx DKMS ABI Version Fix Instructions]
@@ -102,3 +106,15 @@ $ sudo systemctl start lightdm.service
 We need `reset-failed` because `systemctl -xb` said `lightdm.service` reached the `start-limit-hit`.
 
 And it worked and here I am writting these notes on the very same machine!
+
+=== LightDM X -ignoreABI solution
+
+Apparently, another option (which I did not try) would be to edit `/etc/lightdm/lightdm.conf` and pass `-ignoreABI` flag to `X`:
+
+.Exerpt of /etc/lightdm/lightdm.conf
+[source,conf]
+----
+xserver-command=X -ignoreABI
+----
+
+And then run the same two `systemctl` commands as above.
