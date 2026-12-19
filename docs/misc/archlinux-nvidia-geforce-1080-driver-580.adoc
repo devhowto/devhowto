@@ -84,7 +84,7 @@ Check AUR link:https://aur.archlinux.org/packages/nvidia-580xx-dkms[nvidia-580xx
 
 image::../__assets/2026-12-19-aur-nvidia-580xx-dkms-abi-version-fix.png[NVidia 580xx DKMS ABI Version Fix Instructions]
 
-So lets make the fix:
+So let's make the fix:
 
 [source,shell-session]
 ----
