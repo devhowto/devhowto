@@ -118,3 +118,7 @@ xserver-command=X -ignoreABI
 ----
 
 And then run the same two `systemctl` commands as above.
+
+=== References
+
+* link::https://bbs.archlinux.org/viewtopic.php?id=315842[Xorg doesn't start since v26.1.0-4^] (thread on the Arch Linux forum).
