@@ -1,0 +1,43 @@
+= Reverse String
+:page-subject: Data Structures & Algorithms
+
+== Ruby
+
+=== v1, C-like, procedural
+
+[source,ruby]
+----
+def reverse(str, l = 0, r = str.size - 1)
+  return str if (l >= r)
+
+  tmp = str[l]
+
+  str[l] = str[r]
+  str[r] = tmp
+
+  reverse(str, l + 1, r - 1)
+end
+
+yoda = "Master Yoda"
+aayla = "Aayla Secura"
+
+p reverse(yoda, 0, yoda.size - 1)
+#=> "adoY retsaM"
+
+p reverse(aayla)
+#=> "aruceS alyaA"
+----
+
+[NOTE]
+====
+In ruby 4.0.5, running with `ruby -w rev.rb` produces this warning:
+
+[source,text]
+----
+rev1.rb:8: warning: literal string will be frozen in
+the future (run with --debug-frozen-string-literal
+for more information)
+----
+
+It happens when we initially reassign a string index with `str[l] = str[r]`.
+====

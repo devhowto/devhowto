@@ -164,6 +164,7 @@ TypeScript:
 Data Structures & Algorithms:
   - dsa/recursion.adoc
   - dsa/fibonacci-sequence.adoc
+  - dsa/reverse-string.adoc
 
 Algorithms:
   - algds/other/prime-factors.adoc
