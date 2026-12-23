@@ -3,29 +3,62 @@
 
 == Ruby
 
+=== Test suite with RSpec
+
+[source,ruby]
+----
+require_relative 'my_rev'
+
+RSpec.describe String do
+  it 'works with empty string' do
+    expect(''.my_rev).to eq('')
+  end
+
+  it 'works with single-char string' do
+    expect('r'.my_rev).to eq('r')
+  end
+
+  it 'works with two-char strings' do
+    expect('ab'.my_rev).to eq('ba')
+    expect('24'.my_rev).to eq('42')
+    expect('1e-3'.my_rev).to eq('3-e1')
+  end
+
+  it 'works with longer strings' do
+    expect('Aayla Secura'.my_rev).to eq('aruceS alyaA')
+    expect('noon'.my_rev).to eq('noon')
+    expect('radar'.my_rev).to eq('radar')
+  end
+end
+----
+
 === v1, C-like, procedural
 
 [source,ruby]
 ----
-def reverse(str, l = 0, r = str.size - 1)
-  return str if (l >= r)
+# Monkey-patch the String class to add my_rev.
+class String
+  def my_rev(str = self, l = 0, r = str.size - 1)
+    return str if l >= r
 
-  tmp = str[l]
+    tmp = str[l]
+    str[l] = str[r]
+    str[r] = tmp
 
-  str[l] = str[r]
-  str[r] = tmp
-
-  reverse(str, l + 1, r - 1)
+    my_rev(str, l + 1, r - 1)
+  end
 end
 
-yoda = "Master Yoda"
-aayla = "Aayla Secura"
+#if __FILE__ == $PROGRAM_NAME
+  yoda = 'Master Yoda'
+  aayla = 'Aayla Secura'
 
-p reverse(yoda, 0, yoda.size - 1)
-#=> "adoY retsaM"
+  p yoda.my_rev
+  #=> "adoY retsaM"
 
-p reverse(aayla)
-#=> "aruceS alyaA"
+  p aayla.my_rev
+  #=> "aruceS alyaA"
+#end
 ----
 
 [NOTE]
@@ -41,3 +74,48 @@ for more information)
 
 It happens when we initially reassign a string index with `str[l] = str[r]`.
 ====
+
+=== v2, no tmp var
+
+Ruby has support for link:https://docs.ruby-lang.org/en/master/syntax/assignment_rdoc.html#multiple-assignment[multiple assignment^], so we can replace the use of the tree lines that involve the `tmp` variable:
+
+[source,ruby]
+----
+tmp = str[l]
+str[l] = str[r]
+str[r] = tmp
+----
+
+With:
+
+[source,ruby]
+----
+str[l], str[r] = str[r], str[l]
+----
+
+Full example:
+
+[source,ruby]
+----
+# Monkey-patch the class String to add my_rev.
+class String
+  def my_rev(str = self, l = 0, r = str.size - 1)
+    return str if l >= r
+
+    str[l], str[r] = str[r], str[l]
+
+    my_rev(str, l + 1, r - 1)
+  end
+end
+
+if __FILE__ == $PROGRAM_NAME
+  yoda = 'Master Yoda'
+  aayla = 'Aayla Secura'
+
+  p yoda.my_rev
+  #=> "adoY retsaM"
+
+  p aayla.my_rev
+  #=> "aruceS alyaA"
+end
+----
