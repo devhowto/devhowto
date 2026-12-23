@@ -130,6 +130,7 @@ Haskell:
  - haskell/lazy-evaluation.adoc
 
 Ruby:
+ - ruby/strings.adoc
  - ruby/rspec.adoc
  - ruby/install-info.adoc
  - ruby/ri.adoc

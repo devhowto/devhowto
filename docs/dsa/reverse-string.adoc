@@ -75,6 +75,8 @@ for more information)
 It happens when we initially reassign a string index with `str[l] = str[r]`.
 ====
 
+This version changes the string itself.
+
 === v2, no tmp var
 
 Ruby has support for link:https://docs.ruby-lang.org/en/master/syntax/assignment_rdoc.html#multiple-assignment[multiple assignment^], so we can replace the use of the tree lines that involve the `tmp` variable:
@@ -119,3 +121,37 @@ if __FILE__ == $PROGRAM_NAME
   #=> "aruceS alyaA"
 end
 ----
+
+=== v3, a bit more idiomatic ruby
+
+Our previous versions requires a string as the first parameter of the method itself, which is not very OOP or idiomatic ruby.
+We were still able to do `some_string.my_rev` by having default parameters, including `self` to stand in for the `str` parameter.
+Here's a more proper OOP implementation, which is also more idiomatic ruby:
+
+[source,ruby]
+----
+# Monkey-patch the class String to add my_rev.
+class String
+  def my_rev(l = 0, r = size - 1)
+    return self if l >= r
+
+    self[l], self[r] = self[r], self[l]
+
+    my_rev(l + 1, r - 1)
+  end
+end
+
+if __FILE__ == $PROGRAM_NAME
+  yoda = 'Master Yoda'
+  aayla = 'Aayla Secura'
+
+  p yoda.my_rev
+  #=> "adoY retsaM"
+
+  p aayla.my_rev
+  #=> "aruceS alyaA"
+end
+----
+
+Note we have only `l` and `r` params now.
+Both have default values as before, but we make a more proper use of `self` now.

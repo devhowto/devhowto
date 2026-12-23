@@ -1,0 +1,78 @@
+= Strings in Ruby
+:page-subject: Ruby
+:short-title: Strings
+
+== Are strings in Ruby mutable or immutable?
+
+Consider this snippet or Ruby de regarding strings:
+
+[source,ruby]
+----
+s = 'hell'
+s += 'o'
+p s
+#=> "hello"
+----
+
+Create `s` with "hell", then append "o" to the string referenced by `s`.
+When printed, it outputs "hello".
+No surprises.
+
+However, we are giving Ruby a lot of work to do behind the scenes.
+When we first do `s = 'hell'`, ruby allocates memory for that string and points that region of memory to `s`.
+When we do `s += 'o'`, ruby actually allocates new memory, stores the combined (new) string in that memory region, and let's the garbage collector discard the old "hell" string.
+
+.IRB session
+[source,irb]
+----
+$ irb --simple-prompt
+
+⢀⡴⠊⢉⡟⢿  IRB v1.19.0 - Ruby 4.0.5
+⣎⣀⣴⡋⡟⣻  "show_doc method" to view documentation
+⣟⣼⣱⣽⣟⣾  ~/source/devsrc
+
+>> s = 'hell'
+=> "hell"
+>> s.object_id
+=> 320
+>> s += 'o'
+=> "hello"
+>> s.object_id
+=> 328
+----
+
+Therefore, concatenating strings is more computationally expensive that it might appear at first.
+
+From the example above, we can say that we don't _change_ the string, but _create_ a new one (even though we reassign to the same variable name).
+It seems we are concatenating to the existing string, and conceptually, it is OK to think like that, but behind the scenes, more work happens and nothing is concatenated to the actual existing string.
+
+We *can*, however, change an existing string with index assignment (similar to what can be done with C strings, which are arrays behind the scenes).
+
+.IRB session
+[source,irb]
+----
+$ irb --simple-prompt
+
+⢀⡴⠊⢉⡟⢿  IRB v1.19.0 - Ruby 4.0.5
+⣎⣀⣴⡋⡟⣻  "show_doc method" to view documentation
+⣟⣼⣱⣽⣟⣾  ~/source/devsrc
+
+>> s = 'Iota'
+=> "Iota"
+>> s.object_id
+=> 320
+>> s[0] = 'Y'
+=> "Y"
+>> s.object_id
+=> 320
+>> s[2] = 'd'
+=> "d"
+>> s.object_id
+=> 320
+>> s
+=> "Yoda"
+----
+
+Therefore, strings _are_ mutable in Ruby.
+Index assignment allows changing individual string indexes.
+What requires new strings to be created is appending or cutting pieces off of a string.
