@@ -76,3 +76,15 @@ $ irb --simple-prompt
 Therefore, strings _are_ mutable in Ruby.
 Index assignment allows changing individual string indexes.
 What requires new strings to be created is appending or cutting pieces off of a string.
+
+== Good use cases for mutable strings
+
+Strings of binary type are frequently used to store arbitrary binary data, like sending or receiving files over HTTP or reading and writing them from/to the file system.
+
+If we have a large binary data set and need to change some portions, it can be done in place thus avoid exhausting memory.
+
+Similarly, imagine lots of small data sets needing updating, it can be a memory-saver to do in place instead of making whole copies.
+
+== frozen_string_literal
+
+TODO
