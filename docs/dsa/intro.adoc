@@ -33,3 +33,7 @@ That is a good Ruby convention and followed by programmers who know and write id
 
 That said, in our case, to avoid having to change method calls in the spec files to accommodate different solution implementations, we'll keep it simple and _not_ follow that convention for that and similar cases.
 Keep that in mind when reading the solutions.
+
+== Source code
+
+For the actual source code of the solutions check link:https://codeberg.org/fernandobasso/devsrc/src/branch/devel/dsa[this repository^].
