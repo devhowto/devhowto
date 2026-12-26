@@ -18,3 +18,18 @@ Think about code style, elegance, readability, cleverness, correctness, concisen
 With that in mind, don't be alarmed if you see a solution which looks ugly, wrong, in bad-taste, unreadable, too concise, too verbose, too “dumb” or too clever.
 Which solution would be the winner for a real piece of software would depend on many trade-offs.
 The intention is to explore different ideas and learn.
+
+=== Ruby
+
+For most solutions, there will be a test suite in RSpec.
+Depending on the implementation, a method or class should have a slightly different name.
+For example, if we implement a method called `reverse` that does not change the data itself, but instead returns a copy of the data, then `reverse` is a good name.
+We are treating the data as immutable.
+
+If, however, the method changes the data _in-place_, then we are modifying the passed data, therefore treating it as _mutable_.
+In that case, the method should be named `reverse!` (with the bang).
+
+That is a good Ruby convention and followed by programmers who know and write idiomatic Ruby.
+
+That said, in our case, to avoid having to change method calls in the spec files to accommodate different solution implementations, we'll keep it simple and _not_ follow that convention for that and similar cases.
+Keep that in mind when reading the solutions.
