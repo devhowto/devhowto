@@ -122,6 +122,8 @@ if __FILE__ == $PROGRAM_NAME
 end
 ----
 
+This version also changes the string itself.
+
 === v3, a bit more idiomatic ruby
 
 Our previous versions requires a string as the first parameter of the method itself, which is not very OOP or idiomatic ruby.
@@ -155,3 +157,5 @@ end
 
 Note we have only `l` and `r` params now.
 Both have default values as before, but we make a more proper use of `self` now.
+
+Still changing the string itself.

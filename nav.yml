@@ -144,6 +144,7 @@ Ruby:
 JavaScript:
   - javascript/index.adoc
   - javascript/arrays.adoc
+  - javascript/array-spread-push-performance.adoc
   - Do It With Ramda:
     - javascript/async-examples-with-ramda.adoc
     - javascript/do-it-with-ramda-part-1.adoc
@@ -163,6 +164,7 @@ TypeScript:
   - typescript/infer.adoc
 
 Data Structures & Algorithms:
+  - dsa/intro.adoc
   - dsa/recursion.adoc
   - dsa/fibonacci-sequence.adoc
   - dsa/reverse-string.adoc

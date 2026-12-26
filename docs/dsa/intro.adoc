@@ -1,0 +1,20 @@
+= Introduction to DSA
+:page-subject: Data Structures and Algorithms
+:short-title: DSA Intro
+
+== On code style
+
+Programming languages and programmers in general suggest, or sometimes enforce certain conventions regarding code style, readability or performance considerations.
+In any given programming language, there are idiomatic approaches or styles for doing things which feel right or elegant for that language.
+Of course, there are also approaches and styles that feel off or wrong for that particular language or situation.
+
+Furthermore, there are many different code solutions to implement any given data structure or algorithm.
+Sometimes a more idiomatic style results in poor performance (consumes more CPU cycles, more RAM), while a “bad-looking” solution would be the more performant one.
+Check xref:../javascript/array-spread-push-performance.adoc[this page for a concrete example].
+
+When studying DSA, it is a good idea to explore different solutions.
+Think about code style, elegance, readability, cleverness, correctness, conciseness, verbosity, time and space complexity, or any other thing that may come to mind.
+
+With that in mind, don't be alarmed if you see a solution which looks ugly, wrong, in bad-taste, unreadable, too concise, too verbose, too “dumb” or too clever.
+Which solution would be the winner for a real piece of software would depend on many trade-offs.
+The intention is to explore different ideas and learn.
