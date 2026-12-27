@@ -124,7 +124,7 @@ end
 
 This version also changes the string itself.
 
-=== v3, a bit more idiomatic ruby
+=== v3, a bit more idiomatic ruby, recursive
 
 Our previous versions requires a string as the first parameter of the method itself, which is not very OOP or idiomatic ruby.
 We were still able to do `some_string.my_rev` by having default parameters, including `self` to stand in for the `str` parameter.
@@ -160,7 +160,7 @@ Both have default values as before, but we make a more proper use of `self` now.
 
 Still changing the string itself.
 
-=== v4 without muttating the string
+=== v4 without muttating the string, recursive
 
 [source,ruby]
 ----
@@ -203,6 +203,24 @@ self[-1] + self[1..-2].my_rev + self[0]
 ----
 
 That is, it reverses “h” and “r”, and recurs with the remaining “acke” substring.
+
+And the `[1..-2]` slicing:
+
+.IRB session
+[source,irb]
+----
+>> 'hacker'[1..-2]
+=> "acke"
+>> _
+=> "acke"
+>> _[1..-2]
+=> "ck"
+>> _
+=> "ck"
+>> _[1..-2]
+=> ""
+----
+
 Let's simulate the call stack with “hacker”:
 
 [source,text]
@@ -216,8 +234,13 @@ self[-1] + self[1..-2].my_rev + self[0]
     self[-1] + self[1..-2].my_rev + self[0]
          "k"        +      ""     +     "c"
 
-       At this point we reached the base case.
+      return self if self.length < 2
+                      ""
+
+       Reached the base case.
        Start unwinding the stack.
+
+       ""
 
     "kc"
 
