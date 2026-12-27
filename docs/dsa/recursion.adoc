@@ -3,3 +3,8 @@
 == Introduction
 
 image::../__assets/c3po-machines-making-machines-how-recursive.png[C3POMachines Making Machines. How Recursive!]
+
+== Recur, recurse?
+
+Both are right.
+We can say that a function recurs, or that it recurses.
