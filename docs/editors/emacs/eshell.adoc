@@ -60,3 +60,35 @@ $ bash -c 'stty cols 8; ruby -e "pp ({ x: 1, y: 2, w: 3, z: 4 })"'
 image::../../__assets/2026-12-28-emacs-eshell-stty-cols-fix.png[Emacs EShell stty cols fix]
 
 It seems `pp` correctly reads from the `pty` size, but eshell is not making that available to the subprocess for some reason.
+
+As one final note, despite the stty size problem, we can always make use of `PP.pp`, which takes a third parameter specifying the number of columns:
+
+[source,shell-session]
+----
+
+$ irb --simple-prompt
+
+⢀⡴⠊⢉⡟⢿  IRB v1.19.0 - Ruby 4.0.5
+⣎⣀⣴⡋⡟⣻  "ls [object] -g pattern" to filter methods and properties
+⣟⣼⣱⣽⣟⣾  ~/source/devsrc/dsa/ruby/reverse-string
+
+>> PP.pp [1e2, 1e3, 1e4, 1e5], $stdout, 6
+[100.0,
+ 1000.0,
+ 10000.0,
+ 100000.0]
+
+>> PP.pp [1e2, 1e3, 1e4, 1e5], $stdout, 64
+[100.0, 1000.0, 10000.0, 100000.0]
+----
+
+$ ruby -e 'require "pp"; PP.pp [1e2, 1e3, 1e4, 1e5], $stdout, 6'
+[100.0,
+ 1000.0,
+ 10000.0,
+ 100000.0]
+
+$ ruby -e 'require "pp"; PP.pp [1e2, 1e3, 1e4, 1e5], $stdout, 64'
+[100.0, 1000.0, 10000.0, 100000.0]
+
+image::../../__assets/2026-12-28-eshell-ruby-pp-pp-columns-third-parameter.png[EShell Ruby PP.pp third parameter for columns]
