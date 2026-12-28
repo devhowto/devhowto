@@ -1,0 +1,62 @@
+= EShell
+:page-subject: Emacs
+
+== Incorrect width with ruby pp in eshell
+
+Consider:
+
+.IRB session
+[source,irb]
+----
+>> jedi = { name: 'Aayla Secura', skill: 'Lightsaber', power: 100 }
+=> {name: "Aayla Secura", skill: "Lightsaber", power: 100}
+>> pp jedi
+{name:
+  "Aayla Secura",
+ skill:
+  "Lightsaber",
+ power:
+  100}
+----
+
+Note that `pp` printed the object with key/values into many lines, even though I was on a 105 column eshell terminal at that moment:
+
+.IRB session
+[source,irb]
+----
+>> ENV['COLUMNS']
+=> "105"
+----
+
+image::../../__assets/2026-12-28-ruby-pp-eshell-width-columns-stty-size-problem.png[Ruby pp on Emacs eshell width and columns line wrapping problem]
+
+Note that even though `COLUMNS` reported 105 (and `tput cols` was also reporting 105), `stty size` reported 0 & 0.
+It looks like that is the problem.
+
+One fix is to set `stty cols` to the correct value:
+
+[source,shell-session]
+----
+$ bash -c 'stty cols 80; ruby -e "pp ({ x: 1, y: 2, w: 3, z: 4 })"'
+{x: 1, y: 2, w: 3, z: 4}
+
+$ bash -c 'stty cols 5; ruby -e "pp ({ x: 1, y: 2, w: 3, z: 4 })"'
+{x:
+  1,
+ y:
+  2,
+ w:
+  3,
+ z:
+  4}
+
+$ bash -c 'stty cols 8; ruby -e "pp ({ x: 1, y: 2, w: 3, z: 4 })"'
+{x: 1,
+ y: 2,
+ w: 3,
+ z: 4}
+----
+
+image::../../__assets/2026-12-28-emacs-eshell-stty-cols-fix.png[Emacs EShell stty cols fix]
+
+It seems `pp` correctly reads from the `pty` size, but eshell is not making that available to the subprocess for some reason.
