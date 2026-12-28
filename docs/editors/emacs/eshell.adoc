@@ -1,7 +1,7 @@
 = EShell
 :page-subject: Emacs
 
-== Incorrect width with ruby pp in eshell
+== Incorrect stty size in eshell
 
 Consider:
 
@@ -19,7 +19,7 @@ Consider:
   100}
 ----
 
-Note that `pp` printed the object with key/values into many lines, even though I was on a 105 column eshell terminal at that moment:
+Note that `pp` printed the object with key/values on many lines, even though I was on a 105 column eshell terminal at that moment and the entire output should fit into a single 105-column wide line.
 
 .IRB session
 [source,irb]
@@ -33,7 +33,7 @@ image::../../__assets/2026-12-28-ruby-pp-eshell-width-columns-stty-size-problem.
 Note that even though `COLUMNS` reported 105 (and `tput cols` was also reporting 105), `stty size` reported 0 & 0.
 It looks like that is the problem.
 
-One fix is to set `stty cols` to the correct value:
+One fix is to set `stty cols` explicitly:
 
 [source,shell-session]
 ----
@@ -58,6 +58,14 @@ $ bash -c 'stty cols 8; ruby -e "pp ({ x: 1, y: 2, w: 3, z: 4 })"'
 ----
 
 image::../../__assets/2026-12-28-emacs-eshell-stty-cols-fix.png[Emacs EShell stty cols fix]
+
+Of course, we could use `$COLUMNS` instead of a hard-coded value so it really matches the number of columns the terminal has at that moment:
+
+[source,shell-session]
+----
+$ bash -c 'stty cols $COLUMNS; ruby -e "pp ({ x: 1, y: 2, w: 3, z: 4 })"'
+{x: 1, y: 2, w: 3, z: 4}
+----
 
 It seems `pp` correctly reads from the `pty` size, but eshell is not making that available to the subprocess for some reason.
 
