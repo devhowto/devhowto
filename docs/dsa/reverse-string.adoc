@@ -293,3 +293,61 @@ self[-1] + self[1..-2].my_rev + self[0]
 ----
 
 === v5, iterative
+
+[source,ruby]
+----
+# Monkey-patch the class String to add my_rev.
+class String
+  # Does not mutate self.
+  def my_rev
+    each_char.inject('') { |acc, chr| chr + acc }
+  end
+end
+
+if __FILE__ == $PROGRAM_NAME
+  yoda = 'Master Yoda'
+  aayla = 'Aayla Secura'
+
+  p yoda.my_rev
+  #=> "adoY retsaM"
+
+  p aayla.my_rev
+  #=> "aruceS alyaA"
+
+  puts 'INFO: self NOT mutated'
+
+  p yoda
+  #=> "Master Yoda"
+
+  p aayla
+  #=> "Aayla Secura"
+end
+----
+
+Here `each_char` is the same as `self.each_char`, as the receiver is implicit.
+It returns an enumerator, which allows us to call `.inject` (`inject` in Ruby is similar to `reduce` in other languages, and Ruby has `reduce` as an alias as well).
+
+`.inject('')` makes an empty string be the initial accumulator.
+Then, as each char gets handled by the block, we always concatenate the existing accumulator string _after_ the current char, so it means the current char ends up on the opposite side of the string it originally was.
+
+[source,text]
+----
+"hello".each_char.inject('') { |acc, chr| chr + acc }
+
+"h" + ""
+first char + initial acc; acc is now "h"
+
+"e" + "h"
+second char + prev acc; acc is now "eh"
+
+"l" + "eh"
+third char + prev acc; acc is now "leh"
+
+"l" + "leh"
+fourth char + prev acc; acc is now "lleh"
+
+"o" + "lleh"
+fifth/last char + prev acc; acc is now "olleh"
+
+nothing else to do; return acc
+----
