@@ -4,6 +4,41 @@
 :toc: left
 :experimental:
 
+
+== Starting Emacs
+
+=== Diagnostic messages messing up the shell prompt
+
+It is generally advisable to start Emacs from the shell so it inherits all your shell-related configs, including things like environment variables, paths to installed tools, e.g.: asdf, ghcup, nvm, rvm, etc.
+
+Depending on the many different things on a given system, Emacs may cause diagnostics to be sent to the terminal, which may become annoying.
+
+image::../../__assets/2026-12-31-emacs-gtk-message-shell-prompt-unusable.png[Emacs Gtk messages, shell prompt unusable]
+
+Note the prompt is kept from displaying, so it requires pressing kbd:[Enter] before it becomes usable.
+
+image::../../__assets/2026-12-31-emacs-gtk-message-shell-prompt-usable-after-enter.png[Emacs Gtk messages, shell prompt usable after enter]
+
+One thing we can do is to send all those annoying messages to the black whole:
+
+[source,shell-session]
+----
+$ 1> /dev/null 2>&1 emacs &
+----
+
+image::../../__assets/2026-12-31-start-emacs-send-messages-to-dev-null.png[Start emacs on the shell and send messages to /dev/null]
+
+The process ID is printed (but not the annoying and the prompt becomes immediately available.
+
+Or send the messages to a file for later inspection if you believe in your case the messages are more relevant than my Gtk ones:
+
+[source,shell-session]
+----
+$ 1> ./emacs.log 2>&1 emacs &
+----
+
+image::../../__assets/2026-12-31-emacs-redirect-messages-to-log-file.png[Emacs redirect messages to log file]
+
 == Learning Emacs
 
 [quote, gkoebel-ext on #emacs IRC channel]

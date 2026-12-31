@@ -3,6 +3,8 @@
 
 == Ruby
 
+Thanks to Lapizistik on the Ruby Discord server for contributing some of these solutions.
+
 === Test suite with RSpec
 
 [source,ruby]
@@ -350,4 +352,13 @@ fourth char + prev acc; acc is now "lleh"
 fifth/last char + prev acc; acc is now "olleh"
 
 nothing else to do; return acc
+----
+
+This solution does not mutate self.
+
+=== v6, more efficient
+
+[source,ruby]
+----
+
 ----

@@ -1,0 +1,6 @@
+= Shell
+:page-subject: Emacs
+
+== Useful keymaps
+
+* kbd:[C-c M-o] `comint-clear-buffer`.
