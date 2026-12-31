@@ -45,24 +45,18 @@ Some terminal emulators and/or different system configuration can cause Emacs (o
 Conversely, some terminal emulators (like Kitty) will show “logout” when you type kbd:[Ctrl-d] or kbd:[exit RET] and appear stuck until the application that was started on that session is terminated.
 
 
-For those case, we can use `nohup` or the bash built-in `disown` to allow the terminal to be closed without also killing Emacs (or other applications, really), or to allow the terminal (like Kitty) to “logout” without waiting for Emacs to close first.
+For those case, we can use `nohup` to allow the terminal to be closed without also killing Emacs (or other applications, really), or to allow the terminal (like Kitty) to “logout” without waiting for Emacs to close first.
 
 .nohup example
 [source,shell-session]
 ----
 $ 1> /dev/null 2>&1 nohup emacs &
 ----
-Now we can type kbd:[exit RET] or kbd:[Ctrl+d] to close the shell session.
 
-.disown example
-[source,shell-session]
-----
-1> /dev/null 2>&1 emacs & disown
-----
+Now we can type kbd:[exit RET] or kbd:[Ctrl+d] to close the shell session.
 
 ==== References
 
-* `help disown`
 * `man nohup`
 * https://unix.stackexchange.com/questions/3886/difference-between-nohup-disown-and
 
