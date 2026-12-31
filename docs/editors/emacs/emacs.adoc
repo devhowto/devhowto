@@ -11,7 +11,7 @@
 
 It is generally advisable to start Emacs from the shell so it inherits all your shell-related configs, including things like environment variables, paths to installed tools, e.g.: asdf, ghcup, nvm, rvm, etc.
 
-Depending on the many different things on a given system, Emacs may cause diagnostics to be sent to the terminal, which may become annoying.
+Depending on many different things on a given system, Emacs may cause diagnostics to be sent to the terminal, which may become annoying.
 
 image::../../__assets/2026-12-31-emacs-gtk-message-shell-prompt-unusable.png[Emacs Gtk messages, shell prompt unusable]
 
@@ -38,6 +38,33 @@ $ 1> ./emacs.log 2>&1 emacs &
 ----
 
 image::../../__assets/2026-12-31-emacs-redirect-messages-to-log-file.png[Emacs redirect messages to log file]
+
+=== Close the terminal without killing the Emacs process
+
+Some terminal emulators and/or different system configuration can cause Emacs (or any program, really) to be closed when the terminal and shell session that started the program is closed.
+Conversely, some terminal emulators (like Kitty) will show “logout” when you type kbd:[Ctrl-d] or kbd:[exit RET] and appear stuck until the application that was started on that session is terminated.
+
+
+For those case, we can use `nohup` or the bash built-in `disown` to allow the terminal to be closed without also killing Emacs (or other applications, really), or to allow the terminal (like Kitty) to “logout” without waiting for Emacs to close first.
+
+.nohup example
+[source,shell-session]
+----
+$ 1> /dev/null 2>&1 nohup emacs &
+----
+Now we can type kbd:[exit RET] or kbd:[Ctrl+d] to close the shell session.
+
+.disown example
+[source,shell-session]
+----
+1> /dev/null 2>&1 emacs & disown
+----
+
+==== References
+
+* `help disown`
+* `man nohup`
+* https://unix.stackexchange.com/questions/3886/difference-between-nohup-disown-and
 
 == Learning Emacs
 
