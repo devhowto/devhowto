@@ -12,6 +12,7 @@ Command Line:
   - cmdline/clipboard.adoc
   - cmdline/naming-and-renaming-files.adoc
   - cmdline/bash-brace-expansion.adoc
+  - cmdline/bash-shell-variables.adoc
   - cmdline/du.adoc
   - cmdline/bash-conditionals.adoc
   - cmdline/bash-variables.adoc

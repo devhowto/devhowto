@@ -1,0 +1,38 @@
+= Shell Variables
+:page-subject: Bash
+
+== Intro
+
+In `man bash`, look for “Shell Variables”.
+
+== Underscore _
+
+.Exerpt from man bash, version 5.3.20
+[source,text]
+----
+_  ($_, an underscore) This has a number of meanings depending on con‐
+   text.  At shell startup, _ is set to the pathname  used  to  invoke
+   the  shell or shell script being executed as passed in the environ‐
+   ment or argument list.  Subsequently, it expands to the last  argu‐
+   ment to the previous simple command executed in the foreground, af‐
+   ter  expansion.  It is also set to the full pathname used to invoke
+   each command executed and placed in  the  environment  exported  to
+   that  command.   When  checking mail, $_ expands to the name of the
+   mail file currently being checked.
+----
+
+Let's see an example that it “expands to the last argument to the last argument of the previous simple command, after expansion”.
+
+[source,shell-session]
+----
+$ date +%Y
+2027
+
+$ : $(date +%Y)
+
+$ : $(date +%Y) && echo $(($_ + 1))
+2028
+
+$ : $(date +%Y); echo $(($_ + 1))
+2028
+----
