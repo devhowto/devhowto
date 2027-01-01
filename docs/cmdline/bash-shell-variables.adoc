@@ -30,9 +30,42 @@ $ date +%Y
 
 $ : $(date +%Y)
 
-$ : $(date +%Y) && echo $(($_ + 1))
-2028
+$ : $(date +%Y) && printf 'Next year will be %s.\n' $(($_ + 1))
+Next year will be 2028.
 
-$ : $(date +%Y); echo $(($_ + 1))
-2028
+$ : $(date +%Y) && printf 'Next year will be %s.\n' $(($_ + 1))
+Next year will be 2028.
 ----
+
+We use the null command to allow the command line to be expanded, which in this case, the last argument `$(date +%Y)` was expanded to `2027`.
+
+Then we run `printf` and make use of the `$\_` to retrieve the last argument of the last simple command, but use it inside `$\(( ))` arithmetic context so we can add 1.
+Therefore, `$\(($_ + 1))` expands to `$\((2027 + 1))`, which expands to `2028`.
+
+The `$_` in this case is similar to something like this:
+
+[source,shell-session]
+----
+$ printf 'Next year will be %s.\n' $(($(date +%Y) + 1))
+Next year will be 2028.
+----
+
+So, the trick to use `$_` in this clever way is to somehow expand the initial date command without printing it.
+We could use `echo $(date +%Y)` as well instead of the null command `:`, but then we'd already print the first date, kind of spoiling the trick.
+
+[source,shell-session]
+----
+$ echo $(date +%Y); printf 'Next year will be %d.\n' $(($_ + 1))
+2027
+Next year will be 2028.
+----
+
+We could use `true` instead of `:` as well:
+
+[source,shell-session]
+----
+$ true $(date +%Y); printf 'Next year will be %d.\n' $(($_ + 1))
+Next year will be 2028.
+----
+
+Also note we can use either `;` or `&&` to separate both commands in this case.
