@@ -38,8 +38,8 @@ end
 
 [source,ruby]
 ----
-# Monkey-patch the String class to add my_rev.
 class String
+  # Reverses self.
   def my_rev(str = self, l = 0, r = str.size - 1)
     return str if l >= r
 
@@ -109,8 +109,8 @@ Full example:
 
 [source,ruby]
 ----
-# Monkey-patch the class String to add my_rev.
 class String
+  # Reverses self. Mutates self.
   def my_rev(str = self, l = 0, r = str.size - 1)
     return str if l >= r
 
@@ -150,8 +150,8 @@ Here's a more proper OOP implementation, which is also more idiomatic ruby:
 
 [source,ruby]
 ----
-# Monkey-patch the class String to add my_rev.
 class String
+  # Reverses self. Mutates self.
   def my_rev(l = 0, r = size - 1)
     return self if l >= r
 
@@ -190,8 +190,8 @@ Still changing the string itself.
 
 [source,ruby]
 ----
-# Monkey-patch the class String to add my_rev.
 class String
+  # Returns a reversed copy of self. Does not mutate self.
   def my_rev(l = 0, r = length - 1)
     return self if length < 2
 
@@ -298,9 +298,8 @@ self[-1] + self[1..-2].my_rev + self[0]
 
 [source,ruby]
 ----
-# Monkey-patch the class String to add my_rev.
 class String
-  # Does not mutate self.
+  # Returns a reversed copy of self. Does not mutate self.
   def my_rev
     each_char.inject('') { |acc, chr| chr + acc }
   end
@@ -360,5 +359,83 @@ This solution does not mutate self.
 
 [source,ruby]
 ----
+class String
+  # Returns a reversed copy of self. Does not mutate self.
+  def my_rev
+    reversed = dup
 
+    each_char.with_index do |chr, idx|
+      reversed[size - idx - 1] = chr
+    end
+
+    reversed
+  end
+end
+
+if __FILE__ == $PROGRAM_NAME
+  yoda = 'Master Yoda'
+  aayla = 'Aayla Secura'
+
+  p yoda.my_rev
+  #=> "adoY retsaM"
+
+  p aayla.my_rev
+  #=> "aruceS alyaA"
+
+  puts 'INFO: self NOT mutated'
+
+  p yoda
+  #=> "Master Yoda"
+
+  p aayla
+  #=> "Aayla Secura"
+end
 ----
+
+We know reversing a string will not change its length, so we duplicate it, and perform the reversing by iterating over the original string and placing the reversed chars on the copied buffer.
+
+Suppose str is the five-chars “Vader” and buf is the same length, but let's pretend it is five spaces or underscores just to help us visualize what happens with this version of the solution:
+
+.Desk-checking the algorithm
+[source,text]
+----
+str = "Vader"
+buf = "_____"
+
+First char:
+size = 5, c = "V", i = 0
+buf[size - i - 1] = c
+   buf[5 - 0 - 1] = c
+           buf[4] = "V"
+              buf = "____V"
+
+Second char:
+size = 5, c = "a", i = 1
+buf[size - i - 1] = c
+   buf[5 - 1 - 1] = c
+           buf[3] = "a"
+              buf = "___aV"
+
+Third char:
+size = 5, c = "d", i = 2
+buf[size - i - 1] = c
+   buf[5 - 2 - 1] = c
+           buf[2] = "d"
+              buf = "__daV"
+
+Fourth char:
+size = 5, c = "e", i = 3
+buf[size - i - 1] = c
+   buf[5 - 3 - 1] = c
+           buf[1] = "e"
+              buf = "_edaV"
+
+size = 5, c = "r", i = 4
+buf[size - i - 1] = c
+   buf[5 - 4 - 1] = c
+           buf[0] = "r"
+              buf = "redaV"
+----
+
+So we start by assigning the first char of the original string at the last index of `buf`.
+From there, each time the index `i` increments, and because of the subtraction `size - i - 1`, each successive char is assigned to the every decrementing index on the duplicate string, thus causing the reversing.

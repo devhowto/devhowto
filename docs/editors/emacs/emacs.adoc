@@ -64,7 +64,7 @@ Now we can type kbd:[exit RET] or kbd:[Ctrl+d] to close the shell session.
 
 [quote, gkoebel-ext on #emacs IRC channel]
 ____
-Learning Emacs is a lifelong process. Thee sooner you start, the longer it will take.
+Learning Emacs is a lifelong process. The sooner you start, the longer it will take.
 ____
 
 [quote, Nature]
