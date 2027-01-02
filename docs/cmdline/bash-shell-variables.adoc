@@ -84,4 +84,9 @@ Next year will be 2027.
 
 In theory, it should be more performant as it doesn't cause bash to fork to run the command substitution.
 
-Thanks to Julio Neves and Cesar Rizzo on Dicas-L Telegram group for sharing these ideas and helping with explanation.
+=== References
+
+Thanks to Julio Neves and Cesar Rizzo on Dicas-L Telegram group for sharing these ideas and helping with explanations.
+
+* `man bash` then search for “Command Substitution”.
+* https://lists.gnu.org/archive/html/bug-bash/2025-07/msg00005.html
