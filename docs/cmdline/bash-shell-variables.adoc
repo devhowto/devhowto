@@ -69,3 +69,19 @@ Next year will be 2028.
 ----
 
 Also note we can use either `;` or `&&` to separate both commands in this case.
+
+Also possible to do the same with the new form of command substitution `${ }` introduced in Bash 5.3 in 2025:
+
+[source,shell-session]
+----
+$ : ${| date +%Y; }; printf 'Next year will be %s.\n' $_
+2027
+Next year will be :.
+
+$ : ${ date +%Y; }; printf 'Next year will be %s.\n' $_
+Next year will be 2027.
+----
+
+In theory, it should be more performant as it doesn't cause bash to fork to run the command substitution.
+
+Thanks to Julio Neves and Cesar Rizzo on Dicas-L Telegram group for sharing these ideas and helping with explanation.
